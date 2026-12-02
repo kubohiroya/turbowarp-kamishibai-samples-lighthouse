@@ -179,7 +179,7 @@ bubbleStyles:
       offset:
         - 0
         - 0
-        - 26
+        - 52
       blink:
         frames:
           - MioFace
@@ -201,7 +201,7 @@ bubbleStyles:
       offset:
         - 0
         - 0
-        - 26
+        - 52
       blink:
         frames:
           - RenFace
