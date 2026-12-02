@@ -16,5 +16,11 @@
     "ref": "legacy/pages-app-4.0.74-ce3e291",
     "commit": "9866688e4aa97580748275799e0ee250da6a5e52",
     "edition": "editions/app-4.0.74-ce3e291"
+  },
+  {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-lighthouse.git",
+    "ref": "legacy/pages-app-4.0.74-cd0a420",
+    "commit": "43f32a3a7770bc230c4fb61d61675de964ca9d60",
+    "edition": "editions/app-4.0.74-cd0a420"
   }
 ]

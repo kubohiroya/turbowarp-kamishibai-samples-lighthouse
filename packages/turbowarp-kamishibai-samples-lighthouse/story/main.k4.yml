@@ -547,5 +547,8 @@ scenes:
           - MioSpeech
         waitFor: advance
     - MioMouth.setSkin: MioMouthClosed
+
+  return-to-title:
+    - broadcastMessageAndWait: kamishibaiReturnToTitle
 cover:
   backdrop: Junction
