@@ -1,0 +1,241 @@
+{
+  "edition": "editions/samples-d316974",
+  "files": {
+    "LICENSE": {
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+      "size": 16726
+    },
+    "favicon.png": {
+      "sha256": "d60f222ed9bb0f52377810b4345e4817c81f90758c167af7084c0c3d3b51782c",
+      "size": 9624
+    },
+    "publication.json": {
+      "sha256": "f6ba9316bf55e35dbc47b7b55cce5e4ae046e9d38478378ffede554649026e8d",
+      "size": 309
+    },
+    "site-shell.css": {
+      "sha256": "d5d0ec8827a07644df4c1155bdbbad6100363699eaca3cc13fcd7a74a00fb69c",
+      "size": 10684
+    },
+    "stories/lighthouse/LICENSES.md": {
+      "sha256": "9241a430e098db43c0ce40d692e2a10484d7005f76831c4f8a938b6b5b99fbe5",
+      "size": 366
+    },
+    "stories/lighthouse/README.md": {
+      "sha256": "7aa6bf61ba6a8f1780f00975a223073820f8c4509147eb78b24c990fad71275f",
+      "size": 4150
+    },
+    "stories/lighthouse/actors.source.json": {
+      "sha256": "c2cee9e7d52aa6d5d2add5da6824989ed566951c3ffe8cfe2f42b7596b6117e4",
+      "size": 3414
+    },
+    "stories/lighthouse/art/03fecae34a77d3feb76694355dbde3c4.svg": {
+      "sha256": "74cf4f0ae107a5a01ce13449e08f7e7ccfa3d25f02b814cca4909a3a211ae0fa",
+      "size": 185
+    },
+    "stories/lighthouse/art/0c29644f64797f7b15e570f34fbe1df6.svg": {
+      "sha256": "5bec90f67cd6aa9be78511964b8dfa56e865ddc6cd5e937e71b7149fb0b1dc51",
+      "size": 1262
+    },
+    "stories/lighthouse/art/19f7ccd04d3afe209ddcccddc4f62ad4.svg": {
+      "sha256": "c1417d0ae8e310b079bc339a44d92ab838bb74a823820ef085c9978eb875cc5a",
+      "size": 1022
+    },
+    "stories/lighthouse/art/2a2e80912d64126a101180200110e364.svg": {
+      "sha256": "ce836f65c453c4da31dbf8d0ea137f50b59f4dbb83ed5894f0ee31dd7ffe7ce0",
+      "size": 1071
+    },
+    "stories/lighthouse/art/58ef8ff1451c477bf10a057dc4301e1f.svg": {
+      "sha256": "0713b1ee501f29709916e5aabf4d55141565524f8f7fd524a63607478d5bb649",
+      "size": 1066
+    },
+    "stories/lighthouse/art/709ceac4957a39dcad747360ead08b92.svg": {
+      "sha256": "57c445f0267835d10d93f2e847380716ce1b969f121ae4f0240358953ce68b70",
+      "size": 267
+    },
+    "stories/lighthouse/art/761b2ea1073e75e040bfaad9d8440e74.svg": {
+      "sha256": "f10c589e33154a9161de3f03f30c743ac3a899a3a4d3c582ceafb929768cab28",
+      "size": 969
+    },
+    "stories/lighthouse/art/79506bac3dd84044670ea2ac24c59c98.svg": {
+      "sha256": "c3523ea45ffdedf9647fc9f3c107b330f0d6d3a3d8afdf9a32be30987ff1943f",
+      "size": 237
+    },
+    "stories/lighthouse/art/8fc67d657676839b648e11d4d56a7707.svg": {
+      "sha256": "210451962da69e29ab3cd523461acd02975d691cae812e4fca9017fc0554e9de",
+      "size": 1580
+    },
+    "stories/lighthouse/art/9ad6ed8229c9e2f66e930358f84a5ec1.svg": {
+      "sha256": "a0b82c526ff1599d1f251ec9ccfbaf689293becdf63e38c51c5e8236db40cd40",
+      "size": 287
+    },
+    "stories/lighthouse/art/9c26a02f22b770319c666914cc528e9b.svg": {
+      "sha256": "699822934968706a2c4eb56ff0aaf8b613881ba662f885c106f074068c40e0ea",
+      "size": 240
+    },
+    "stories/lighthouse/art/9f32944f19976486c36f9bc5682bf86a.svg": {
+      "sha256": "febef008f809e65ef500e55f23f5fef0251f79fdd852c4828a75e46ca8f0bbc5",
+      "size": 934
+    },
+    "stories/lighthouse/art/ca673e356a998d0286858680df74bfc0.svg": {
+      "sha256": "47666de5b67dde9971013bb07dc06bb8750cf2ab403720a7114c748e90cff825",
+      "size": 1439
+    },
+    "stories/lighthouse/art/cdacbfeeea9d44866bfdc75f1d63a11e.svg": {
+      "sha256": "41398b800cf2d12a969328b05323362019c7b6531777a3194567c21f45489672",
+      "size": 232
+    },
+    "stories/lighthouse/art/e36b8b3666efdecd00c928d1924beec2.svg": {
+      "sha256": "2601e986633f4f0091abf848dc0b5ca92c4119755404283b78136598e3908eb8",
+      "size": 1214
+    },
+    "stories/lighthouse/art/f213b6788fc469b727cc96019c6bc47a.svg": {
+      "sha256": "3aac740a5310bd02cde87f7b343f7898facd79b6590ffeb703e9eef1cac35ce6",
+      "size": 905
+    },
+    "stories/lighthouse/art/f5182283c8afb126a4615e8d4d56ef17.svg": {
+      "sha256": "bb429825ee850cce53150efef019465468af3aa5a3b72b5696fdd1aaa6441e4a",
+      "size": 284
+    },
+    "stories/lighthouse/art/f67142d5b38714dda8a45a480eb16723.svg": {
+      "sha256": "9ae24454ee1dd7ac64f7c2318a841f4f226a7d8396b388bdc955ca65d895ab30",
+      "size": 220
+    },
+    "stories/lighthouse/art/mio-face-blink.svg": {
+      "sha256": "4ad18d0062bd6a5bdcb5e4321068198c2cd0165259b0c5656a571b5720d3538c",
+      "size": 874
+    },
+    "stories/lighthouse/art/mio-face-talk.svg": {
+      "sha256": "26148e1d3e9c322b8c89287c4dbe7df9f42f82fb5dd37df4aa4c4e3b7cd301fb",
+      "size": 838
+    },
+    "stories/lighthouse/art/mio-face.svg": {
+      "sha256": "8ca70b6e3663fa942923734f90aa41ace5cc29ced13911e4162e3ab8c069ff02",
+      "size": 875
+    },
+    "stories/lighthouse/art/next-a.svg": {
+      "sha256": "7cbeacd1a0ed3fd9d95e46afd1a7fb7fa47ebadd02095ecdcfd13b9b86bd4f4a",
+      "size": 130
+    },
+    "stories/lighthouse/art/next-b.svg": {
+      "sha256": "826b0cf1aa3d07eac2aed52f9a1f748c5471a2b2554b3a94f8dbf3f94346178b",
+      "size": 130
+    },
+    "stories/lighthouse/art/ren-face-blink.svg": {
+      "sha256": "480ab41f392d1cf4d8535e069aaebe2d0a874362247b071207267462d9e691d4",
+      "size": 922
+    },
+    "stories/lighthouse/art/ren-face-talk.svg": {
+      "sha256": "0c77a087269f7ce00d2cfc5edcf79e9e6f1f5c32202a6170f43cb80ed5c36a45",
+      "size": 886
+    },
+    "stories/lighthouse/art/ren-face.svg": {
+      "sha256": "3a93bfaa6e10113b2d66fbc7a611b59c4203073d7449e7aaf4e500b6aae0edd1",
+      "size": 923
+    },
+    "stories/lighthouse/assets/beacon.svg": {
+      "sha256": "afafda7f0e96961d086380fd7079198a59cdd1ca534569debed5a5eafbbb5688",
+      "size": 1163
+    },
+    "stories/lighthouse/assets/button.svg": {
+      "sha256": "c20eec40582a2d036ec89c290b743c650d8aeb2b970936fe81aef8eaa5873c4f",
+      "size": 196
+    },
+    "stories/lighthouse/assets/crossroads.svg": {
+      "sha256": "93615dee38d638e3575744f0f6c52996ce22863ea51bd128eaf3fd0f1343305e",
+      "size": 1060
+    },
+    "stories/lighthouse/assets/label.svg": {
+      "sha256": "5521bfcf20d728da93d01aa63b4ba72fd3555738b45e0c6071b6bf07d3c7fe8b",
+      "size": 136
+    },
+    "stories/lighthouse/assets/shore.svg": {
+      "sha256": "a81f3cfdd0dd72deeb46a05706e9cf52e36c2210380bea95b34726a9f80f69ae",
+      "size": 959
+    },
+    "stories/lighthouse/assets/stairs.svg": {
+      "sha256": "9fec9e1ae26208c790f4d406a15d2901b8881c50f3253795e4b20590ed095595",
+      "size": 1004
+    },
+    "stories/lighthouse/card-scenes.gif": {
+      "sha256": "4c28b3b8da7e8ec3e3cea01aaa33d04b81373b312b1d8fb9ed5f6d42c5796cc4",
+      "size": 91484
+    },
+    "stories/lighthouse/card-scenes/01.webp": {
+      "sha256": "e6d9d3f15eeabab23745a14cfbbb67f1a8c5e48362b738d7c80ac7a6a6e31e74",
+      "size": 14334
+    },
+    "stories/lighthouse/card-scenes/02.webp": {
+      "sha256": "b3b8d806b243150bacf301d79f5df15d3d4399cb5c6a4ebc5333ad0c37be059c",
+      "size": 13782
+    },
+    "stories/lighthouse/card-scenes/03.webp": {
+      "sha256": "5691c72d26e85c7db7703fc5bf079099520ef47e70797a1ce435aeed10c2ee9c",
+      "size": 11370
+    },
+    "stories/lighthouse/card-scenes/04.webp": {
+      "sha256": "208462b8928e1fc64d55abebf4ef11335d75dc37a59639bfaad2d0afa649a7e0",
+      "size": 13542
+    },
+    "stories/lighthouse/index.html": {
+      "sha256": "550e7d3d234765265875f092a5fe353f5f23ce8adb791cb683f17334034713ba",
+      "size": 6987
+    },
+    "stories/lighthouse/lighthouse-blocks-4.0.sb3": {
+      "sha256": "36a360a429ddc9da27ab540eb72b0eb7e1bee0806c55d2e2eaf2751bc07a15b2",
+      "size": 1677316
+    },
+    "stories/lighthouse/lighthouse.sb3": {
+      "sha256": "f300cccda21045b486a1d8230cfe429d9709b0734b3f6a9034fdfabc22f8601b",
+      "size": 1674324
+    },
+    "stories/lighthouse/main.k4.yml": {
+      "sha256": "155816cae92b4be7ae7b0f201b6f48f8cc09a2c2428abff60a0421464a643db5",
+      "size": 11451
+    },
+    "stories/lighthouse/playback-manifest.json": {
+      "sha256": "c7651fc5c2786cc3bf070baaf8da6ff635b6e56f7f29e859d857b25465a0a525",
+      "size": 955
+    },
+    "stories/lighthouse/tracks/en.k4.yml": {
+      "sha256": "f39ace8508efc132635feed5feabea5dd2129ca008ace443f7ab659b970851ac",
+      "size": 50
+    },
+    "stories/lighthouse/tracks/en/labels.k4.yml": {
+      "sha256": "2adb565ba13be1c0a681c3503601fca80de88664ab51f616cfb1397510881a9e",
+      "size": 95
+    },
+    "stories/lighthouse/tracks/en/lines.k4.yml": {
+      "sha256": "7f96db6b5f6d7670a27b605a74d54abbf3569acad89d918d8ebc3e465a97b2ab",
+      "size": 812
+    },
+    "stories/lighthouse/tracks/fr.k4.yml": {
+      "sha256": "19bc766768dde3baa2daf8b247a04c30f186cd5106f87b69bc68a597b7ec9718",
+      "size": 50
+    },
+    "stories/lighthouse/tracks/fr/labels.k4.yml": {
+      "sha256": "4f1b2900fea2ccd10c15403dc5382f885e7446c0b16eeca81fd451c412e02b94",
+      "size": 112
+    },
+    "stories/lighthouse/tracks/fr/lines.k4.yml": {
+      "sha256": "847c2fb4f3955f0b328311508c29bca21f1eae20ec9d0f7e686777c164e7384d",
+      "size": 864
+    },
+    "stories/lighthouse/tracks/ja.k4.yml": {
+      "sha256": "669681f20140af37671480b684026d1324af55b31f6d99a33af8c466b658bdda",
+      "size": 50
+    },
+    "stories/lighthouse/tracks/ja/labels.k4.yml": {
+      "sha256": "a292a3f73d87fa02432396f768605bef05391123e7888afb2cdfd734d29bcc27",
+      "size": 90
+    },
+    "stories/lighthouse/tracks/ja/lines.k4.yml": {
+      "sha256": "4607a4da06ef119aaf1888829649eab30c5db7dc3d390a896db0ca6970e0d93e",
+      "size": 903
+    },
+    "stories/lighthouse/web/index.html": {
+      "sha256": "4f15271886d62da6f167b199078e63fa405eb87e63a988fa716801de5f30df73",
+      "size": 9080388
+    }
+  }
+}
