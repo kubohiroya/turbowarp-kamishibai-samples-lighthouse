@@ -1,3 +1,4 @@
+import {installReturnToTitle} from './install-return-to-title.js';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -272,7 +273,7 @@ export async function buildLighthouseFromBase({
   services,
   outputDirectory,
 }) {
-  const actorBase = await createActorBase(base);
+  const actorBase = installReturnToTitle(await createActorBase(base));
   const temporary = await mkdtemp(
     path.join(tmpdir(), 'kamishibai-lighthouse-'),
   );
