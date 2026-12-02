@@ -1,4 +1,6 @@
 kamishibai: "4.0"
+titleScreen:
+  title: 灯台に火をともす
 localization:
   default: ja
   tracks:
