@@ -1,0 +1,283 @@
+{
+  "formatVersion": 1,
+  "capturedAt": "2026-12-03",
+  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.74-181e14e/stories/lighthouse/web/",
+  "captureProjectUrl": null,
+  "sourceCommit": "719bb0a6c7301d06b2435b5d266723a51c21b940",
+  "method": "公開版の舞台を使用。台詞・カメラ・認識UIを停止し、台本に基づく撮影用の静止配置を一時適用。作品のSB3は変更しない。",
+  "frames": [
+    {
+      "stage": "junction",
+      "actors": [
+        {
+          "name": "Mio",
+          "skin": "mio-base",
+          "x": -125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "MioEyes",
+          "skin": "eyes-open",
+          "x": -125,
+          "y": 61.69,
+          "scale": 91
+        },
+        {
+          "name": "MioMouth",
+          "skin": "mouth-closed",
+          "x": -125,
+          "y": 36.21,
+          "scale": 91
+        },
+        {
+          "name": "Ren",
+          "skin": "ren-base",
+          "x": 125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "RenEyes",
+          "skin": "eyes-open",
+          "x": 125,
+          "y": 61.69,
+          "scale": 91
+        },
+        {
+          "name": "RenMouth",
+          "skin": "mouth-closed",
+          "x": 125,
+          "y": 36.21,
+          "scale": 91
+        },
+        {
+          "name": "MioArm",
+          "skin": "灯台を指差す",
+          "x": -125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "RenArm",
+          "skin": "手のひらを上に向ける",
+          "x": 125,
+          "y": 8,
+          "scale": 91
+        }
+      ]
+    },
+    {
+      "stage": "stairs",
+      "actors": [
+        {
+          "name": "Mio",
+          "skin": "mio-base",
+          "x": -125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "MioEyes",
+          "skin": "eyes-open",
+          "x": -125,
+          "y": 61.69,
+          "scale": 91
+        },
+        {
+          "name": "MioMouth",
+          "skin": "mouth-closed",
+          "x": -125,
+          "y": 36.21,
+          "scale": 91
+        },
+        {
+          "name": "Ren",
+          "skin": "ren-base",
+          "x": 125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "RenEyes",
+          "skin": "eyes-open",
+          "x": 125,
+          "y": 61.69,
+          "scale": 91
+        },
+        {
+          "name": "RenMouth",
+          "skin": "mouth-closed",
+          "x": 125,
+          "y": 36.21,
+          "scale": 91
+        },
+        {
+          "name": "MioArm",
+          "skin": "胸の前で握り拳",
+          "x": -125,
+          "y": 8,
+          "scale": 91
+        }
+      ]
+    },
+    {
+      "stage": "shore",
+      "actors": [
+        {
+          "name": "Mio",
+          "skin": "mio-base",
+          "x": -125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "MioEyes",
+          "skin": "eyes-open",
+          "x": -125,
+          "y": 61.69,
+          "scale": 91
+        },
+        {
+          "name": "MioMouth",
+          "skin": "mouth-closed",
+          "x": -125,
+          "y": 36.21,
+          "scale": 91
+        },
+        {
+          "name": "Ren",
+          "skin": "ren-base",
+          "x": 125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "RenEyes",
+          "skin": "eyes-open",
+          "x": 125,
+          "y": 61.69,
+          "scale": 91
+        },
+        {
+          "name": "RenMouth",
+          "skin": "mouth-closed",
+          "x": 125,
+          "y": 36.21,
+          "scale": 91
+        },
+        {
+          "name": "RenArm",
+          "skin": "人差し指を掲げる",
+          "x": 125,
+          "y": 8,
+          "scale": 91
+        }
+      ]
+    },
+    {
+      "stage": "ending",
+      "actors": [
+        {
+          "name": "Mio",
+          "skin": "mio-base",
+          "x": -125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "MioEyes",
+          "skin": "eyes-open",
+          "x": -125,
+          "y": 61.69,
+          "scale": 91
+        },
+        {
+          "name": "MioMouth",
+          "skin": "mouth-closed",
+          "x": -125,
+          "y": 36.21,
+          "scale": 91
+        },
+        {
+          "name": "Ren",
+          "skin": "ren-base",
+          "x": 125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "RenEyes",
+          "skin": "eyes-open",
+          "x": 125,
+          "y": 61.69,
+          "scale": 91
+        },
+        {
+          "name": "RenMouth",
+          "skin": "mouth-closed",
+          "x": 125,
+          "y": 36.21,
+          "scale": 91
+        }
+      ]
+    }
+  ],
+  "encoding": {
+    "webp": "960x720, quality 85",
+    "gif": "480x360, 1600ms/frame, 64 colors, no dithering, loop"
+  },
+  "sourceFiles": {
+    "app-release.json": "a59ca89c23405e16c4cf6917b553f5c8b00be50a57f5bc75b198295f8e0cf7fa",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/actors.source.json": "c2cee9e7d52aa6d5d2add5da6824989ed566951c3ffe8cfe2f42b7596b6117e4",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/03fecae34a77d3feb76694355dbde3c4.svg": "74cf4f0ae107a5a01ce13449e08f7e7ccfa3d25f02b814cca4909a3a211ae0fa",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/0c29644f64797f7b15e570f34fbe1df6.svg": "5bec90f67cd6aa9be78511964b8dfa56e865ddc6cd5e937e71b7149fb0b1dc51",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/19f7ccd04d3afe209ddcccddc4f62ad4.svg": "c1417d0ae8e310b079bc339a44d92ab838bb74a823820ef085c9978eb875cc5a",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/2a2e80912d64126a101180200110e364.svg": "ce836f65c453c4da31dbf8d0ea137f50b59f4dbb83ed5894f0ee31dd7ffe7ce0",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/58ef8ff1451c477bf10a057dc4301e1f.svg": "0713b1ee501f29709916e5aabf4d55141565524f8f7fd524a63607478d5bb649",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/709ceac4957a39dcad747360ead08b92.svg": "57c445f0267835d10d93f2e847380716ce1b969f121ae4f0240358953ce68b70",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/761b2ea1073e75e040bfaad9d8440e74.svg": "f10c589e33154a9161de3f03f30c743ac3a899a3a4d3c582ceafb929768cab28",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/79506bac3dd84044670ea2ac24c59c98.svg": "c3523ea45ffdedf9647fc9f3c107b330f0d6d3a3d8afdf9a32be30987ff1943f",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/8fc67d657676839b648e11d4d56a7707.svg": "210451962da69e29ab3cd523461acd02975d691cae812e4fca9017fc0554e9de",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/9ad6ed8229c9e2f66e930358f84a5ec1.svg": "a0b82c526ff1599d1f251ec9ccfbaf689293becdf63e38c51c5e8236db40cd40",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/9c26a02f22b770319c666914cc528e9b.svg": "699822934968706a2c4eb56ff0aaf8b613881ba662f885c106f074068c40e0ea",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/9f32944f19976486c36f9bc5682bf86a.svg": "febef008f809e65ef500e55f23f5fef0251f79fdd852c4828a75e46ca8f0bbc5",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/ca673e356a998d0286858680df74bfc0.svg": "47666de5b67dde9971013bb07dc06bb8750cf2ab403720a7114c748e90cff825",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/cdacbfeeea9d44866bfdc75f1d63a11e.svg": "41398b800cf2d12a969328b05323362019c7b6531777a3194567c21f45489672",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/e36b8b3666efdecd00c928d1924beec2.svg": "2601e986633f4f0091abf848dc0b5ca92c4119755404283b78136598e3908eb8",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/f213b6788fc469b727cc96019c6bc47a.svg": "3aac740a5310bd02cde87f7b343f7898facd79b6590ffeb703e9eef1cac35ce6",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/f5182283c8afb126a4615e8d4d56ef17.svg": "bb429825ee850cce53150efef019465468af3aa5a3b72b5696fdd1aaa6441e4a",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/f67142d5b38714dda8a45a480eb16723.svg": "9ae24454ee1dd7ac64f7c2318a841f4f226a7d8396b388bdc955ca65d895ab30",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/mio-face-blink.svg": "4ad18d0062bd6a5bdcb5e4321068198c2cd0165259b0c5656a571b5720d3538c",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/mio-face-talk.svg": "26148e1d3e9c322b8c89287c4dbe7df9f42f82fb5dd37df4aa4c4e3b7cd301fb",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/mio-face.svg": "8ca70b6e3663fa942923734f90aa41ace5cc29ced13911e4162e3ab8c069ff02",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/next-a.svg": "7cbeacd1a0ed3fd9d95e46afd1a7fb7fa47ebadd02095ecdcfd13b9b86bd4f4a",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/next-b.svg": "826b0cf1aa3d07eac2aed52f9a1f748c5471a2b2554b3a94f8dbf3f94346178b",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/ren-face-blink.svg": "480ab41f392d1cf4d8535e069aaebe2d0a874362247b071207267462d9e691d4",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/ren-face-talk.svg": "0c77a087269f7ce00d2cfc5edcf79e9e6f1f5c32202a6170f43cb80ed5c36a45",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/art/ren-face.svg": "3a93bfaa6e10113b2d66fbc7a611b59c4203073d7449e7aaf4e500b6aae0edd1",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/beacon.svg": "afafda7f0e96961d086380fd7079198a59cdd1ca534569debed5a5eafbbb5688",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/button.svg": "c20eec40582a2d036ec89c290b743c650d8aeb2b970936fe81aef8eaa5873c4f",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/crossroads.svg": "93615dee38d638e3575744f0f6c52996ce22863ea51bd128eaf3fd0f1343305e",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/label.svg": "5521bfcf20d728da93d01aa63b4ba72fd3555738b45e0c6071b6bf07d3c7fe8b",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/shore.svg": "a81f3cfdd0dd72deeb46a05706e9cf52e36c2210380bea95b34726a9f80f69ae",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/stairs.svg": "9fec9e1ae26208c790f4d406a15d2901b8881c50f3253795e4b20590ed095595",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/main.k4.yml": "e3a9dfa8b675c67cc4df54e42d3cc858ac9ffa9d3ebc032307329598b68ca278",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/en.k4.yml": "f39ace8508efc132635feed5feabea5dd2129ca008ace443f7ab659b970851ac",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/en/labels.k4.yml": "2adb565ba13be1c0a681c3503601fca80de88664ab51f616cfb1397510881a9e",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/en/lines.k4.yml": "7f96db6b5f6d7670a27b605a74d54abbf3569acad89d918d8ebc3e465a97b2ab",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/fr.k4.yml": "19bc766768dde3baa2daf8b247a04c30f186cd5106f87b69bc68a597b7ec9718",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/fr/labels.k4.yml": "4f1b2900fea2ccd10c15403dc5382f885e7446c0b16eeca81fd451c412e02b94",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/fr/lines.k4.yml": "847c2fb4f3955f0b328311508c29bca21f1eae20ec9d0f7e686777c164e7384d",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja.k4.yml": "669681f20140af37671480b684026d1324af55b31f6d99a33af8c466b658bdda",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja/labels.k4.yml": "a292a3f73d87fa02432396f768605bef05391123e7888afb2cdfd734d29bcc27",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja/lines.k4.yml": "4607a4da06ef119aaf1888829649eab30c5db7dc3d390a896db0ca6970e0d93e"
+  },
+  "files": {
+    "card-scenes.gif": "ac46dcc2865031e830c5eacdd87b5697304238e5ad6537f7bfd8b13ae6e9ad79",
+    "card-scenes/01.webp": "ed360434557fabe0272db53b83a67bb8f8f1e9763ddf1190f6b0f2079362e149",
+    "card-scenes/02.webp": "ae8f5b2d14f345926ec72c704431bcdee47450b322251018f03c6a383bc15c43",
+    "card-scenes/03.webp": "70a8993d9ac851be196ab6521195f571c1e7b8fdfa1d64fa3476ed46d9c5e301",
+    "card-scenes/04.webp": "108bb7d1ffe7a170f473b07dca6a49fefd44f9ede441d9320f556e03fc3aa99a"
+  }
+}

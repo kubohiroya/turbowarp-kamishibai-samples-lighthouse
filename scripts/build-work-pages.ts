@@ -3,6 +3,7 @@ import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
 import {retainPreviousPages} from './retain-pages.ts';
+import {readThumbnailGallery} from './thumbnail-gallery.ts';
 import {projectRoot, readAppRelease} from './app-dependency.ts';
 
 import {cp} from 'node:fs/promises';
@@ -25,15 +26,18 @@ assert.equal(
 );
 assert(new URL(publish.publicUrl).pathname.endsWith(`/${publish.edition}/stories/${publish.story}/`));
 
+const thumbnails = await readThumbnailGallery(projectRoot);
 const pages = path.join(projectRoot, 'dist/pages');
 const edition = path.join(pages, publish.edition);
 const story = path.join(edition, 'stories', publish.story);
 const details = (await readFile(path.join(site, 'details.html'), 'utf8'))
   .replaceAll('{{edition}}', publish.edition)
+  .replaceAll('{{thumbnailPath}}', thumbnails.href)
   .replaceAll('{{storyPath}}', `${publish.edition}/stories/${publish.story}/`)
   .replaceAll('{{encodedWorkUrl}}', encodeURIComponent(publish.publicUrl))
   .replaceAll('{{appVersion}}', (await readAppRelease()).version);
 await rm(pages, {recursive: true, force: true});
+await thumbnails.publish(pages);
 await buildLighthousePlayback(story);
 await Promise.all([
   ...['README.md', 'LICENSES.md', 'main.k4.yml', 'actors.source.json', 'card-scenes.gif'].map((name) =>
