@@ -319,22 +319,22 @@ scenes:
         y: -38
         scale: 100
     - StairsLabel.setLayer: front
-    - StairsLabel.setText:
-        labelId: takeStairs
-        style: ChoiceLabel
     - ShoreLabel.show:
         skin: ShoreText
         x: 0
         y: -104
         scale: 100
     - ShoreLabel.setLayer: front
-    - ShoreLabel.setText:
-        labelId: followShore
-        style: ChoiceLabel
-    - touchInputToChangeScene:
-        routes:
-          StairsChoice: chooseStairs
-          ShoreChoice: chooseShore
+    - choice:
+        options:
+          stairs:
+            scene: chooseStairs
+            touch: StairsChoice
+            label: {labelId: takeStairs, style: ChoiceLabel, actor: StairsLabel}
+          shore:
+            scene: chooseShore
+            touch: ShoreChoice
+            label: {labelId: followShore, style: ChoiceLabel, actor: ShoreLabel}
   chooseStairs:
     - setVariable:
         name: route
