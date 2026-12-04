@@ -165,15 +165,18 @@ async function buildLighthouseBlocks(
     for (const action of actions) {
       for (const [opcode, value] of Object.entries(action)) {
         if (!value || typeof value !== 'object') continue;
-        if (opcode.endsWith('.setText') && 'labelId' in value) {
-          const {labelId, ...options} = value;
-          assert(typeof labelId === 'string');
-          const text = labels[scene]?.[labelId];
-          assert(
-            typeof text === 'string',
-            `Missing Japanese lighthouse label ${scene}.${labelId}.`,
-          );
-          action[opcode] = {...options, text};
+        if (opcode === 'choice') {
+          for (const option of Object.values(value.options)) {
+            if (!option.label || !('labelId' in option.label)) continue;
+            const {labelId, ...attributes} = option.label;
+            assert(typeof labelId === 'string');
+            const text = labels[scene]?.[labelId];
+            assert(
+              typeof text === 'string',
+              `Missing Japanese lighthouse label ${scene}.${labelId}.`,
+            );
+            option.label = {...attributes, text};
+          }
         } else if (opcode.endsWith('.say') && 'lineId' in value) {
           const {lineId, ...options} = value;
           assert(typeof lineId === 'string');
