@@ -1,18 +1,26 @@
 {
   "formatVersion": 1,
-  "capturedAt": "2026-12-03",
+  "capturedAt": "2026-12-08",
   "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.74-181e14e/stories/lighthouse/web/",
-  "captureProjectUrl": null,
-  "sourceCommit": "719bb0a6c7301d06b2435b5d266723a51c21b940",
-  "method": "公開版の舞台を使用。台詞・カメラ・認識UIを停止し、台本に基づく撮影用の静止配置を一時適用。作品のSB3は変更しない。",
+  "captureProjectUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.74-181e14e/stories/lighthouse/lighthouse.sb3",
+  "sourceCommit": "181e14eb5b8d50297305fa5d771f924af6c2c8a7",
+  "method": "公開Web版をChromiumで日本語再生。港、石段と水辺の両分岐、点灯を、台詞が最後まで表示された時点で撮影した。",
   "frames": [
     {
       "stage": "junction",
+      "dialogue": "lightOut",
       "actors": [
         {
           "name": "Mio",
           "skin": "mio-base",
           "x": -125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "Ren",
+          "skin": "ren-base",
+          "x": 125,
           "y": 8,
           "scale": 91
         },
@@ -24,31 +32,10 @@
           "scale": 91
         },
         {
-          "name": "MioMouth",
-          "skin": "mouth-closed",
-          "x": -125,
-          "y": 36.21,
-          "scale": 91
-        },
-        {
-          "name": "Ren",
-          "skin": "ren-base",
-          "x": 125,
-          "y": 8,
-          "scale": 91
-        },
-        {
           "name": "RenEyes",
           "skin": "eyes-open",
           "x": 125,
           "y": 61.69,
-          "scale": 91
-        },
-        {
-          "name": "RenMouth",
-          "skin": "mouth-closed",
-          "x": 125,
-          "y": 36.21,
           "scale": 91
         },
         {
@@ -59,21 +46,36 @@
           "scale": 91
         },
         {
-          "name": "RenArm",
-          "skin": "手のひらを上に向ける",
+          "name": "MioMouth",
+          "skin": "mouth-closed",
+          "x": -125,
+          "y": 36.21,
+          "scale": 91
+        },
+        {
+          "name": "RenMouth",
+          "skin": "mouth-closed",
           "x": 125,
-          "y": 8,
+          "y": 36.21,
           "scale": 91
         }
       ]
     },
     {
       "stage": "stairs",
+      "dialogue": "spareLantern",
       "actors": [
         {
           "name": "Mio",
           "skin": "mio-base",
           "x": -125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "Ren",
+          "skin": "ren-base",
+          "x": 125,
           "y": 8,
           "scale": 91
         },
@@ -85,20 +87,6 @@
           "scale": 91
         },
         {
-          "name": "MioMouth",
-          "skin": "mouth-closed",
-          "x": -125,
-          "y": 36.21,
-          "scale": 91
-        },
-        {
-          "name": "Ren",
-          "skin": "ren-base",
-          "x": 125,
-          "y": 8,
-          "scale": 91
-        },
-        {
           "name": "RenEyes",
           "skin": "eyes-open",
           "x": 125,
@@ -106,28 +94,43 @@
           "scale": 91
         },
         {
-          "name": "RenMouth",
+          "name": "MioArm",
+          "skin": "灯台を指差す",
+          "x": -125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "MioMouth",
           "skin": "mouth-closed",
-          "x": 125,
+          "x": -125,
           "y": 36.21,
           "scale": 91
         },
         {
-          "name": "MioArm",
-          "skin": "胸の前で握り拳",
-          "x": -125,
-          "y": 8,
+          "name": "RenMouth",
+          "skin": "mouth-closed",
+          "x": 125,
+          "y": 36.21,
           "scale": 91
         }
       ]
     },
     {
       "stage": "shore",
+      "dialogue": "keeperBoat",
       "actors": [
         {
           "name": "Mio",
           "skin": "mio-base",
           "x": -125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "Ren",
+          "skin": "ren-base",
+          "x": 125,
           "y": 8,
           "scale": 91
         },
@@ -139,24 +142,24 @@
           "scale": 91
         },
         {
-          "name": "MioMouth",
-          "skin": "mouth-closed",
-          "x": -125,
-          "y": 36.21,
+          "name": "RenEyes",
+          "skin": "eyes-open",
+          "x": 125,
+          "y": 61.69,
           "scale": 91
         },
         {
-          "name": "Ren",
-          "skin": "ren-base",
+          "name": "RenArm",
+          "skin": "手のひらを上に向ける",
           "x": 125,
           "y": 8,
           "scale": 91
         },
         {
-          "name": "RenEyes",
-          "skin": "eyes-open",
-          "x": 125,
-          "y": 61.69,
+          "name": "MioMouth",
+          "skin": "mouth-closed",
+          "x": -125,
+          "y": 36.21,
           "scale": 91
         },
         {
@@ -165,23 +168,24 @@
           "x": 125,
           "y": 36.21,
           "scale": 91
-        },
-        {
-          "name": "RenArm",
-          "skin": "人差し指を掲げる",
-          "x": 125,
-          "y": 8,
-          "scale": 91
         }
       ]
     },
     {
       "stage": "ending",
+      "dialogue": "answeringLight",
       "actors": [
         {
           "name": "Mio",
           "skin": "mio-base",
           "x": -125,
+          "y": 8,
+          "scale": 91
+        },
+        {
+          "name": "Ren",
+          "skin": "ren-base",
+          "x": 125,
           "y": 8,
           "scale": 91
         },
@@ -193,24 +197,17 @@
           "scale": 91
         },
         {
-          "name": "MioMouth",
-          "skin": "mouth-closed",
-          "x": -125,
-          "y": 36.21,
-          "scale": 91
-        },
-        {
-          "name": "Ren",
-          "skin": "ren-base",
-          "x": 125,
-          "y": 8,
-          "scale": 91
-        },
-        {
           "name": "RenEyes",
           "skin": "eyes-open",
           "x": 125,
           "y": 61.69,
+          "scale": 91
+        },
+        {
+          "name": "MioMouth",
+          "skin": "mouth-closed",
+          "x": -125,
+          "y": 36.21,
           "scale": 91
         },
         {
@@ -274,10 +271,22 @@
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja/lines.k4.yml": "4607a4da06ef119aaf1888829649eab30c5db7dc3d390a896db0ca6970e0d93e"
   },
   "files": {
-    "card-scenes.gif": "ac46dcc2865031e830c5eacdd87b5697304238e5ad6537f7bfd8b13ae6e9ad79",
-    "card-scenes/01.webp": "ed360434557fabe0272db53b83a67bb8f8f1e9763ddf1190f6b0f2079362e149",
-    "card-scenes/02.webp": "ae8f5b2d14f345926ec72c704431bcdee47450b322251018f03c6a383bc15c43",
-    "card-scenes/03.webp": "70a8993d9ac851be196ab6521195f571c1e7b8fdfa1d64fa3476ed46d9c5e301",
-    "card-scenes/04.webp": "108bb7d1ffe7a170f473b07dca6a49fefd44f9ede441d9320f556e03fc3aa99a"
+    "card-scenes.gif": "aae2f1dd1bd6fec7bfb04028f1e518a32cb68921578186b12c76e92b81286061",
+    "card-scenes/01.webp": "bdc1c5f6506fb464c4f42ef3832b40e3ea97c3dfbd4c708f149a12caa802bc4c",
+    "card-scenes/02.webp": "5f5a63b7e1032cae804075b303ec79e75fe0abd7094527d23e3e9d724645a3e4",
+    "card-scenes/03.webp": "36f867f582d8ce15a8fa018c0d31124fb5644c95d94eaed01b76dd2833fe3ce2",
+    "card-scenes/04.webp": "f028ea5bad21fbcc258819a5a2203c967cce228b9a944b10eb7e0c8a7833dc5b"
+  },
+  "captureArtifacts": {
+    "playback": {
+      "path": "lighthouse.sb3",
+      "size": 1677722,
+      "sha256": "85f18c63edb6120e2ba785e1d50d21a9fcd1e83f6a4aa8583a2e6db15e15c13e"
+    },
+    "web": {
+      "path": "web/index.html",
+      "size": 9095861,
+      "sha256": "aa25a31d175954e6bf797095523694e6c47b9a2a9bfb1e08e105a18afd8ad73a"
+    }
   }
 }
