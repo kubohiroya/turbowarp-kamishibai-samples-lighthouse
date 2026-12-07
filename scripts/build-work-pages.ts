@@ -37,6 +37,7 @@ const details = (await readFile(path.join(site, 'details.html'), 'utf8'))
   .replaceAll('{{encodedWorkUrl}}', encodeURIComponent(publish.publicUrl))
   .replaceAll('{{appVersion}}', (await readAppRelease()).version);
 await rm(pages, {recursive: true, force: true});
+await cp(path.join(site, 'thumbnail-history'), path.join(pages, 'media'), {recursive: true});
 await thumbnails.publish(pages);
 await buildLighthousePlayback(story);
 await Promise.all([
