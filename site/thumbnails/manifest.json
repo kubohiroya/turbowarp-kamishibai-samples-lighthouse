@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
-  "capturedAt": "2026-12-10",
-  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.85-1534f70/stories/lighthouse/web/",
-  "captureProjectUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.85-1534f70/stories/lighthouse/lighthouse.sb3",
-  "sourceCommit": "1534f70bace278a822d4c01075bff7e9f835dafd",
-  "method": "App 4.0.85の生成済みWeb版をChromiumで再生し、日本語の台詞が表示された4場面を撮影。",
+  "capturedAt": "2026-12-11",
+  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.86-52d1d8f/stories/lighthouse/web/",
+  "captureProjectUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.86-52d1d8f/stories/lighthouse/lighthouse.sb3",
+  "sourceCommit": "52d1d8f5a0486772ac72167f97ad92bdfe039c9e",
+  "method": "App 4.0.86の生成済みWeb版をChromiumで再生し、日本語の台詞が表示された4場面を撮影。",
   "frames": [
     {
       "stage": "junction",
@@ -225,7 +225,7 @@
     "gif": "480x360, 1600ms/frame, 64 colors, no dithering, loop"
   },
   "sourceFiles": {
-    "app-release.json": "278d4798244a7cbcc8ba086cd8cc6b93462a1936a4d5e16632d72e9cd5db7104",
+    "app-release.json": "c2c052de83e16ac912235d6cbab9525249ce3e3eba483d377624de0c647ee315",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/actors.source.json": "c2cee9e7d52aa6d5d2add5da6824989ed566951c3ffe8cfe2f42b7596b6117e4",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/art/03fecae34a77d3feb76694355dbde3c4.svg": "74cf4f0ae107a5a01ce13449e08f7e7ccfa3d25f02b814cca4909a3a211ae0fa",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/art/0c29644f64797f7b15e570f34fbe1df6.svg": "5bec90f67cd6aa9be78511964b8dfa56e865ddc6cd5e937e71b7149fb0b1dc51",
@@ -259,7 +259,7 @@
     "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/label.svg": "5521bfcf20d728da93d01aa63b4ba72fd3555738b45e0c6071b6bf07d3c7fe8b",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/shore.svg": "a81f3cfdd0dd72deeb46a05706e9cf52e36c2210380bea95b34726a9f80f69ae",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/stairs.svg": "9fec9e1ae26208c790f4d406a15d2901b8881c50f3253795e4b20590ed095595",
-    "packages/turbowarp-kamishibai-samples-lighthouse/story/main.k4.yml": "0e2a2e87f7cdc0efdc4cab6f5ea654a923c609e229c3242bf4c1772a40e5f8ad",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/main.k4.yml": "9f7139a81685f8be85cbd83d135d4f2b1445a6499358b65c85b957953248d412",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/en.k4.yml": "f39ace8508efc132635feed5feabea5dd2129ca008ace443f7ab659b970851ac",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/en/labels.k4.yml": "2adb565ba13be1c0a681c3503601fca80de88664ab51f616cfb1397510881a9e",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/en/lines.k4.yml": "7f96db6b5f6d7670a27b605a74d54abbf3569acad89d918d8ebc3e465a97b2ab",
@@ -271,8 +271,8 @@
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja/lines.k4.yml": "4607a4da06ef119aaf1888829649eab30c5db7dc3d390a896db0ca6970e0d93e"
   },
   "files": {
-    "card-scenes.gif": "2a292b62624ed4761418d13fd55738e59ad3c772a36b8ba505998b2f29f90755",
-    "card-scenes/01.webp": "5e87987602f656565c962c488b9166e5c20e0a9e819c0fc8e290d2ce1f55b117",
+    "card-scenes.gif": "1d593f5d1847882213cf7a343f831346c5d085f91cac87996be46bc2e4e91a9c",
+    "card-scenes/01.webp": "f7d3f8285e0d9264dc7aaf658ed7df690db1afa0c9f3c19b2d5748d510cacdc0",
     "card-scenes/02.webp": "8ff67782f756666702ddc1166d44af1d6324c6a831606911c6a169756e5f598b",
     "card-scenes/03.webp": "e899cf6ffa777079ba0995b5cab7f246819572094931869c195abd75da6f4eaf",
     "card-scenes/04.webp": "d456d1b26df12f999c8ef2a24803fa9764893d8bc771ffe56caee6145cf6f7a1"
@@ -280,13 +280,13 @@
   "captureArtifacts": {
     "playback": {
       "path": "lighthouse.sb3",
-      "size": 1785079,
-      "sha256": "1397b5d09c4298c3cb10b1321a694c37215efd96f409ef8580a7756c91b5f56a"
+      "size": 1785985,
+      "sha256": "16ac7885442cd7f86ff3bc83cb4d4dbc3dd4a888e1f6575397353f2d7cec2146"
     },
     "web": {
       "path": "web/index.html",
-      "size": 9550093,
-      "sha256": "95a2289cb2c87c357522c47c0583be602c5fa8cf81030322c151815405b2737e"
+      "size": 9552912,
+      "sha256": "42fd3a1c43a67c277fc04bb650e7d126062f9d7891af877d63c9831c33fe6ed3"
     }
   }
 }
