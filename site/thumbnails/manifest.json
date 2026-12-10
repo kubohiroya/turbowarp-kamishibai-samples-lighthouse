@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
-  "capturedAt": "2026-12-08",
-  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.74-181e14e/stories/lighthouse/web/",
-  "captureProjectUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.74-181e14e/stories/lighthouse/lighthouse.sb3",
-  "sourceCommit": "181e14eb5b8d50297305fa5d771f924af6c2c8a7",
-  "method": "公開Web版をChromiumで日本語再生。港、石段と水辺の両分岐、点灯を、台詞が最後まで表示された時点で撮影した。",
+  "capturedAt": "2026-12-10",
+  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.85-1534f70/stories/lighthouse/web/",
+  "captureProjectUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.85-1534f70/stories/lighthouse/lighthouse.sb3",
+  "sourceCommit": "1534f70bace278a822d4c01075bff7e9f835dafd",
+  "method": "App 4.0.85の生成済みWeb版をChromiumで再生し、日本語の台詞が表示された4場面を撮影。",
   "frames": [
     {
       "stage": "junction",
@@ -225,7 +225,7 @@
     "gif": "480x360, 1600ms/frame, 64 colors, no dithering, loop"
   },
   "sourceFiles": {
-    "app-release.json": "a59ca89c23405e16c4cf6917b553f5c8b00be50a57f5bc75b198295f8e0cf7fa",
+    "app-release.json": "278d4798244a7cbcc8ba086cd8cc6b93462a1936a4d5e16632d72e9cd5db7104",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/actors.source.json": "c2cee9e7d52aa6d5d2add5da6824989ed566951c3ffe8cfe2f42b7596b6117e4",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/art/03fecae34a77d3feb76694355dbde3c4.svg": "74cf4f0ae107a5a01ce13449e08f7e7ccfa3d25f02b814cca4909a3a211ae0fa",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/art/0c29644f64797f7b15e570f34fbe1df6.svg": "5bec90f67cd6aa9be78511964b8dfa56e865ddc6cd5e937e71b7149fb0b1dc51",
@@ -259,7 +259,7 @@
     "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/label.svg": "5521bfcf20d728da93d01aa63b4ba72fd3555738b45e0c6071b6bf07d3c7fe8b",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/shore.svg": "a81f3cfdd0dd72deeb46a05706e9cf52e36c2210380bea95b34726a9f80f69ae",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/stairs.svg": "9fec9e1ae26208c790f4d406a15d2901b8881c50f3253795e4b20590ed095595",
-    "packages/turbowarp-kamishibai-samples-lighthouse/story/main.k4.yml": "e3a9dfa8b675c67cc4df54e42d3cc858ac9ffa9d3ebc032307329598b68ca278",
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/main.k4.yml": "0e2a2e87f7cdc0efdc4cab6f5ea654a923c609e229c3242bf4c1772a40e5f8ad",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/en.k4.yml": "f39ace8508efc132635feed5feabea5dd2129ca008ace443f7ab659b970851ac",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/en/labels.k4.yml": "2adb565ba13be1c0a681c3503601fca80de88664ab51f616cfb1397510881a9e",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/en/lines.k4.yml": "7f96db6b5f6d7670a27b605a74d54abbf3569acad89d918d8ebc3e465a97b2ab",
@@ -271,22 +271,22 @@
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja/lines.k4.yml": "4607a4da06ef119aaf1888829649eab30c5db7dc3d390a896db0ca6970e0d93e"
   },
   "files": {
-    "card-scenes.gif": "aae2f1dd1bd6fec7bfb04028f1e518a32cb68921578186b12c76e92b81286061",
-    "card-scenes/01.webp": "bdc1c5f6506fb464c4f42ef3832b40e3ea97c3dfbd4c708f149a12caa802bc4c",
-    "card-scenes/02.webp": "5f5a63b7e1032cae804075b303ec79e75fe0abd7094527d23e3e9d724645a3e4",
-    "card-scenes/03.webp": "36f867f582d8ce15a8fa018c0d31124fb5644c95d94eaed01b76dd2833fe3ce2",
-    "card-scenes/04.webp": "f028ea5bad21fbcc258819a5a2203c967cce228b9a944b10eb7e0c8a7833dc5b"
+    "card-scenes.gif": "2a292b62624ed4761418d13fd55738e59ad3c772a36b8ba505998b2f29f90755",
+    "card-scenes/01.webp": "5e87987602f656565c962c488b9166e5c20e0a9e819c0fc8e290d2ce1f55b117",
+    "card-scenes/02.webp": "8ff67782f756666702ddc1166d44af1d6324c6a831606911c6a169756e5f598b",
+    "card-scenes/03.webp": "e899cf6ffa777079ba0995b5cab7f246819572094931869c195abd75da6f4eaf",
+    "card-scenes/04.webp": "d456d1b26df12f999c8ef2a24803fa9764893d8bc771ffe56caee6145cf6f7a1"
   },
   "captureArtifacts": {
     "playback": {
       "path": "lighthouse.sb3",
-      "size": 1677722,
-      "sha256": "85f18c63edb6120e2ba785e1d50d21a9fcd1e83f6a4aa8583a2e6db15e15c13e"
+      "size": 1785079,
+      "sha256": "1397b5d09c4298c3cb10b1321a694c37215efd96f409ef8580a7756c91b5f56a"
     },
     "web": {
       "path": "web/index.html",
-      "size": 9095861,
-      "sha256": "aa25a31d175954e6bf797095523694e6c47b9a2a9bfb1e08e105a18afd8ad73a"
+      "size": 9550093,
+      "sha256": "95a2289cb2c87c357522c47c0583be602c5fa8cf81030322c151815405b2737e"
     }
   }
 }
