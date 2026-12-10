@@ -2,9 +2,9 @@
 
 TurboWarp 紙芝居の作品ソース、ビルド、GitHub Pages の公開設定を管理します。
 
-- [作品の公開ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/samples-7995ebb/stories/lighthouse/)
+- [作品の公開ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/)
 - [移行元の Samples コミット](https://github.com/kubohiroya/turbowarp-kamishibai-samples/tree/d316974f90b6bb3e57e20b83cbf6abada5b0597c)
-- [App 4.0.68 の公開版](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.68)
+- [App 4.0.85 の公開版](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.85)
 
 ## ローカルビルド
 
@@ -16,4 +16,4 @@ pnpm fetch:inputs
 TURBOWARP_KAMISHIBAI_APP_ROOT=/path/to/verified-app pnpm build
 ```
 
-`dist/pages/` が公開成果物です。移行時の版付きパスは `site/publication.json` にあります。公開済みのパスを参照する利用者のため、新版に切り替えるときは旧版も配信します。
+`dist/pages/` が公開成果物です。移行時の版付きパスは `site/publication.json` にあります。Pagesには最新版を配信します。旧版は作品紹介の「過去の公開版（ZIP）」から取得できます。

@@ -20,7 +20,6 @@
   "files": [
     "index.js",
     "index.d.ts",
-    "install-return-to-title.js",
     "story"
   ],
   "dependencies": {
