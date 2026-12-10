@@ -1,6 +1,12 @@
 kamishibai: "4.0"
 titleScreen:
   title: 灯台に火をともす
+  scriptLicense: MPL-2.0
+  credits:
+    - title: 背景・操作ボタンのイラスト
+      author: Hiroya Kubo
+      license: MPL-2.0
+      licenseUrl: https://www.mozilla.org/MPL/2.0/
 ending:
   returnToTitle: true
 presentation:
