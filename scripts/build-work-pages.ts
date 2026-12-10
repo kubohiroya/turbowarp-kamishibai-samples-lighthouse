@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
-import {retainPreviousPages} from './retain-pages.ts';
+import {readPreviousEditions} from './previous-pages.ts';
 import {readThumbnailGallery} from './thumbnail-gallery.ts';
 import {projectRoot, readAppRelease} from './app-dependency.ts';
 
@@ -26,6 +26,13 @@ assert.equal(
 );
 assert(new URL(publish.publicUrl).pathname.endsWith(`/${publish.edition}/stories/${publish.story}/`));
 
+const previousItems = (await readPreviousEditions(projectRoot)).reverse().map(({edition, archive}) => {
+  assert(archive, edition + ' must have a published archive.');
+  return '<li><a href="' + archive.url + '">' + path.posix.basename(edition)
+    + '</a><span class="work-formats__note">ZIP ' + Math.round(archive.size / 1e6)
+    + ' MB・sha256 ' + archive.sha256.slice(0, 12) + '…</span></li>';
+}).join('\n          ');
+
 const thumbnails = await readThumbnailGallery(projectRoot);
 const pages = path.join(projectRoot, 'dist/pages');
 const edition = path.join(pages, publish.edition);
@@ -35,7 +42,10 @@ const details = (await readFile(path.join(site, 'details.html'), 'utf8'))
   .replaceAll('{{thumbnailPath}}', thumbnails.href)
   .replaceAll('{{storyPath}}', `${publish.edition}/stories/${publish.story}/`)
   .replaceAll('{{encodedWorkUrl}}', encodeURIComponent(publish.publicUrl))
-  .replaceAll('{{appVersion}}', (await readAppRelease()).version);
+  .replaceAll('{{appVersion}}', (await readAppRelease()).version)
+  .replaceAll('{{previousEditions}}', previousItems);
+const storyHtml = (await readFile(path.join(site, 'story.html'), 'utf8'))
+  .replaceAll('{{encodedWorkUrl}}', encodeURIComponent(publish.publicUrl));
 await rm(pages, {recursive: true, force: true});
 await cp(path.join(site, 'thumbnail-history'), path.join(pages, 'media'), {recursive: true});
 await thumbnails.publish(pages);
@@ -50,16 +60,16 @@ await Promise.all([
 ]);
 
 await Promise.all([
-  copyFile(path.join(site, 'story.html'), path.join(story, 'index.html')),
+  writeFile(path.join(story, 'index.html'), storyHtml),
   copyFile(path.join(site, 'site-shell.css'), path.join(edition, 'site-shell.css')),
   copyFile(path.join(site, 'favicon.png'), path.join(edition, 'favicon.png')),
   copyFile(path.join(site, 'publication.json'), path.join(edition, 'publication.json')),
+  copyFile(path.join(site, 'previous-pages.json'), path.join(edition, 'previous-pages.json')),
   copyFile(path.join(projectRoot, 'LICENSE'), path.join(edition, 'LICENSE')),
   writeFile(path.join(pages, '.nojekyll'), ''),
   writeFile(path.join(pages, 'index.html'), details),
 ]);
 
-const storyHtml = await readFile(path.join(story, 'index.html'), 'utf8');
 for (const [html, directory] of [[storyHtml, story], [details, pages]] as const) {
   for (const match of html.matchAll(/(?:href|src|srcset)="([a-z0-9./-]+)"/giu)) {
     const relative = match[1]!;
@@ -67,5 +77,3 @@ for (const [html, directory] of [[storyHtml, story], [details, pages]] as const)
     assert((await stat(target)).isFile(), `Missing public file ${relative}`);
   }
 }
-
-await retainPreviousPages(projectRoot, pages);

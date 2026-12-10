@@ -1,6 +1,12 @@
 kamishibai: "4.0"
 titleScreen:
   title: 灯台に火をともす
+ending:
+  returnToTitle: true
+presentation:
+  captions:
+    modes: [bubble, bottom, left, intertitle, hidden]
+    default: bubble
 localization:
   default: ja
   tracks:
@@ -65,14 +71,6 @@ assets:
     kind: costume
     target: RenEyes
     name: eyes-closed
-  StairsButton:
-    kind: costume
-    target: StairsChoice
-    file: assets/button.svg
-  ShoreButton:
-    kind: costume
-    target: ShoreChoice
-    file: assets/button.svg
   MioFace:
     kind: image
     file: art/mio-face.svg
@@ -113,14 +111,6 @@ assets:
     kind: costume
     target: RenArm
     name: 人差し指を掲げる
-  StairsText:
-    kind: costume
-    target: StairsLabel
-    file: assets/label.svg
-  ShoreText:
-    kind: costume
-    target: ShoreLabel
-    file: assets/label.svg
 variables:
   route: unchosen
 textStyles:
@@ -130,12 +120,6 @@ textStyles:
     font: sans-serif
     size: 120
     align: left
-  ChoiceLabel:
-    background: transparent
-    color: "#ffffff"
-    font: sans-serif
-    size: 116
-    align: center
 actors:
   Mio: MioBase
   MioEyes: MioEyesOpen
@@ -143,12 +127,8 @@ actors:
   Ren: RenBase
   RenEyes: RenEyesOpen
   RenMouth: RenMouthClosed
-  StairsChoice: StairsButton
-  ShoreChoice: ShoreButton
   MioArm: MioArmPoint
   RenArm: RenArmPalm
-  StairsLabel: StairsText
-  ShoreLabel: ShoreText
 branches:
   destination:
     - if: route == "stairs"
@@ -301,40 +281,24 @@ scenes:
         waitFor: advance
     - RenMouth.setSkin: RenMouthClosed
     - RenArm.hide: {}
-    - StairsChoice.show:
-        skin: StairsButton
-        x: 0
-        y: -38
-        scale: 100
-    - ShoreChoice.show:
-        skin: ShoreButton
-        x: 0
-        y: -104
-        scale: 100
-    - StairsChoice.setLayer: front
-    - ShoreChoice.setLayer: front
-    - StairsLabel.show:
-        skin: StairsText
-        x: 0
-        y: -38
-        scale: 100
-    - StairsLabel.setLayer: front
-    - StairsLabel.setText:
-        labelId: takeStairs
-        style: ChoiceLabel
-    - ShoreLabel.show:
-        skin: ShoreText
-        x: 0
-        y: -104
-        scale: 100
-    - ShoreLabel.setLayer: front
-    - ShoreLabel.setText:
-        labelId: followShore
-        style: ChoiceLabel
-    - touchInputToChangeScene:
-        routes:
-          StairsChoice: chooseStairs
-          ShoreChoice: chooseShore
+    - choice:
+        presentation:
+          layout: column
+          position: bottom
+          theme:
+            panel: "#10263ce6"
+            button: "#10263c"
+            text: "#ffffff"
+            hover: "#23496b"
+            focus: "#b1c9df"
+            cornerRadius: 12
+        options:
+          stairs:
+            scene: chooseStairs
+            button: {labelId: takeStairs}
+          shore:
+            scene: chooseShore
+            button: {labelId: followShore}
   chooseStairs:
     - setVariable:
         name: route
@@ -346,10 +310,6 @@ scenes:
         value: shore
     - goto: resolveChoice
   resolveChoice:
-    - StairsChoice.hide: {}
-    - ShoreChoice.hide: {}
-    - StairsLabel.hide: {}
-    - ShoreLabel.hide: {}
     - branch: destination
   stoneSteps:
     - stage: Stairs
@@ -547,8 +507,5 @@ scenes:
           - MioSpeech
         waitFor: advance
     - MioMouth.setSkin: MioMouthClosed
-
-  return-to-title:
-    - broadcastMessageAndWait: kamishibaiReturnToTitle
 cover:
   backdrop: Junction

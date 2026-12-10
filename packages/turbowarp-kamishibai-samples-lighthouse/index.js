@@ -1,4 +1,3 @@
-import {installReturnToTitle} from './install-return-to-title.js';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -22,32 +21,6 @@ const title = '灯台に火をともす | TurboWarp紙芝居';
 const blockProjectFilename = 'lighthouse-blocks-4.0.sb3';
 export const lighthousePlaybackLanguages = ['ja', 'en', 'fr'];
 export const lighthousePlaybackFilename = 'lighthouse.sb3';
-const spriteSpecs = [
-  {
-    name: 'StairsChoice',
-    costume: 'StairsButton',
-    file: 'button.svg',
-    center: [153, 25],
-  },
-  {
-    name: 'ShoreChoice',
-    costume: 'ShoreButton',
-    file: 'button.svg',
-    center: [153, 25],
-  },
-  {
-    name: 'StairsLabel',
-    costume: 'StairsText',
-    file: 'label.svg',
-    center: [10, 10],
-  },
-  {
-    name: 'ShoreLabel',
-    costume: 'ShoreText',
-    file: 'label.svg',
-    center: [10, 10],
-  },
-];
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 async function createActorBase(base) {
   const archive = unzipSync(base);
@@ -67,22 +40,14 @@ async function createActorBase(base) {
   );
   const stage = project.targets.find((target) => target.isStage);
   assert(stage);
-  for (const {name, costumes, directory} of [
-    ...cast.map((actor) => ({...actor, directory: 'art'})),
-    ...spriteSpecs.map(({name, costume, file, center}) => ({
-      name,
-      directory: 'assets',
-      costumes: [{name: costume, file, center}],
-    })),
-  ]) {
+  for (const {name, costumes} of cast) {
     const imported = await Promise.all(
       costumes.map(async ({name, file, center}) => {
         assert.equal(path.basename(file), file);
-        const bytes = await readFile(path.join(storyRoot, directory, file));
+        const bytes = await readFile(path.join(storyRoot, 'art', file));
         const assetId = createHash('md5').update(bytes).digest('hex');
         const md5ext = `${assetId}.svg`;
-        if (directory === 'art')
-          assert.equal(file, md5ext, 'Illustrated costume digest differs');
+        assert.equal(file, md5ext, 'Illustrated costume digest differs');
         archive[md5ext] = bytes;
         return {
           name,
@@ -165,15 +130,17 @@ async function buildLighthouseBlocks(
     for (const action of actions) {
       for (const [opcode, value] of Object.entries(action)) {
         if (!value || typeof value !== 'object') continue;
-        if (opcode.endsWith('.setText') && 'labelId' in value) {
-          const {labelId, ...options} = value;
-          assert(typeof labelId === 'string');
-          const text = labels[scene]?.[labelId];
-          assert(
-            typeof text === 'string',
-            `Missing Japanese lighthouse label ${scene}.${labelId}.`,
-          );
-          action[opcode] = {...options, text};
+        if (opcode === 'choice') {
+          for (const option of Object.values(value.options)) {
+            const labelId = option.button?.labelId;
+            if (!labelId) continue;
+            const text = labels[scene]?.[labelId];
+            assert(
+              typeof text === 'string',
+              `Missing Japanese lighthouse label ${scene}.${labelId}.`,
+            );
+            option.button = {text};
+          }
         } else if (opcode.endsWith('.say') && 'lineId' in value) {
           const {lineId, ...options} = value;
           assert(typeof lineId === 'string');
@@ -273,7 +240,7 @@ export async function buildLighthouseFromBase({
   services,
   outputDirectory,
 }) {
-  const actorBase = installReturnToTitle(await createActorBase(base));
+  const actorBase = await createActorBase(base);
   const temporary = await mkdtemp(
     path.join(tmpdir(), 'kamishibai-lighthouse-'),
   );
