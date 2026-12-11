@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
+import {publishEditionPages, renderEditionHistory} from './edition-pages.ts';
 import {readPreviousEditions} from './previous-pages.ts';
 import {retainPreviousPages} from './retain-pages.ts';
 import {readThumbnailGallery} from './thumbnail-gallery.ts';
@@ -27,12 +28,7 @@ assert.equal(
 );
 assert(new URL(publish.publicUrl).pathname.endsWith(`/${publish.edition}/stories/${publish.story}/`));
 
-const previousItems = (await readPreviousEditions(projectRoot)).reverse().map(({edition, archive}) => {
-  assert(archive, edition + ' must have a published archive.');
-  return '<li><a href="' + archive.url + '">' + path.posix.basename(edition)
-    + '</a><span class="work-formats__note">ZIP ' + Math.round(archive.size / 1e6)
-    + ' MB・sha256 ' + archive.sha256.slice(0, 12) + '…</span></li>';
-}).join('\n          ');
+const previousEditions = await readPreviousEditions(projectRoot);
 
 const thumbnails = await readThumbnailGallery(projectRoot);
 const pages = path.join(projectRoot, 'dist/pages');
@@ -41,10 +37,11 @@ const story = path.join(edition, 'stories', publish.story);
 const details = (await readFile(path.join(site, 'details.html'), 'utf8'))
   .replaceAll('{{edition}}', publish.edition)
   .replaceAll('{{thumbnailPath}}', thumbnails.href)
+  .replaceAll('{{editionPath}}', path.posix.basename(publish.edition) + '/')
   .replaceAll('{{storyPath}}', `${publish.edition}/stories/${publish.story}/`)
   .replaceAll('{{encodedWorkUrl}}', encodeURIComponent(publish.publicUrl))
   .replaceAll('{{appVersion}}', (await readAppRelease()).version)
-  .replaceAll('{{previousEditions}}', previousItems);
+  .replaceAll('{{previousEditions}}', renderEditionHistory(previousEditions));
 const storyHtml = (await readFile(path.join(site, 'story.html'), 'utf8'))
   .replaceAll('{{encodedWorkUrl}}', encodeURIComponent(publish.publicUrl));
 await rm(pages, {recursive: true, force: true});
@@ -71,6 +68,9 @@ await Promise.all([
   writeFile(path.join(pages, 'index.html'), details),
 ]);
 
+await retainPreviousPages(projectRoot, pages);
+await publishEditionPages(pages, publish, previousEditions, 'web/index.html');
+
 for (const [html, directory] of [[storyHtml, story], [details, pages]] as const) {
   for (const match of html.matchAll(/(?:href|src|srcset)="([a-z0-9./-]+)"/giu)) {
     const relative = match[1]!;
@@ -78,5 +78,3 @@ for (const [html, directory] of [[storyHtml, story], [details, pages]] as const)
     assert((await stat(target)).isFile(), `Missing public file ${relative}`);
   }
 }
-
-await retainPreviousPages(projectRoot, pages);
