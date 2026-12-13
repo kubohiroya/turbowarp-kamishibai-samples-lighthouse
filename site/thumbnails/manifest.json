@@ -225,7 +225,6 @@
     "gif": "480x360, 1600ms/frame, 64 colors, no dithering, loop"
   },
   "sourceFiles": {
-    "app-release.json": "c2c052de83e16ac912235d6cbab9525249ce3e3eba483d377624de0c647ee315",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/actors.source.json": "c2cee9e7d52aa6d5d2add5da6824989ed566951c3ffe8cfe2f42b7596b6117e4",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/art/03fecae34a77d3feb76694355dbde3c4.svg": "74cf4f0ae107a5a01ce13449e08f7e7ccfa3d25f02b814cca4909a3a211ae0fa",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/art/0c29644f64797f7b15e570f34fbe1df6.svg": "5bec90f67cd6aa9be78511964b8dfa56e865ddc6cd5e937e71b7149fb0b1dc51",
@@ -268,7 +267,8 @@
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/fr/lines.k4.yml": "847c2fb4f3955f0b328311508c29bca21f1eae20ec9d0f7e686777c164e7384d",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja.k4.yml": "669681f20140af37671480b684026d1324af55b31f6d99a33af8c466b658bdda",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja/labels.k4.yml": "a292a3f73d87fa02432396f768605bef05391123e7888afb2cdfd734d29bcc27",
-    "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja/lines.k4.yml": "4607a4da06ef119aaf1888829649eab30c5db7dc3d390a896db0ca6970e0d93e"
+    "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja/lines.k4.yml": "4607a4da06ef119aaf1888829649eab30c5db7dc3d390a896db0ca6970e0d93e",
+    "site/thumbnails/capture-app-release.json": "c2c052de83e16ac912235d6cbab9525249ce3e3eba483d377624de0c647ee315"
   },
   "files": {
     "card-scenes.gif": "1d593f5d1847882213cf7a343f831346c5d085f91cac87996be46bc2e4e91a9c",
