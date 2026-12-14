@@ -72,7 +72,7 @@ await Promise.all([
 await retainPreviousPages(projectRoot, pages);
 await publishEditionPages(pages, publish, previousEditions, 'web/index.html');
 await publishLatestPages(pages, `${publish.edition}/stories/${publish.story}`,
-  ['lighthouse.sb3'], '灯台に火をともすの作品ページを開く');
+  ['lighthouse.sb3'], '灯台に火をともすの作品ページを開く', thumbnails.href);
 
 for (const [html, directory] of [[storyHtml, story], [details, pages]] as const) {
   for (const match of html.matchAll(/(?:href|src|srcset)="([a-z0-9./-]+)"/giu)) {
