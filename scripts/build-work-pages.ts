@@ -4,6 +4,7 @@ import path from 'node:path';
 
 import {publishEditionPages, renderEditionHistory} from './edition-pages.ts';
 import {readPreviousEditions} from './previous-pages.ts';
+import {publishLatestPages} from './latest-pages.ts';
 import {retainPreviousPages} from './retain-pages.ts';
 import {readThumbnailGallery} from './thumbnail-gallery.ts';
 import {projectRoot, readAppRelease} from './app-dependency.ts';
@@ -70,6 +71,8 @@ await Promise.all([
 
 await retainPreviousPages(projectRoot, pages);
 await publishEditionPages(pages, publish, previousEditions, 'web/index.html');
+await publishLatestPages(pages, `${publish.edition}/stories/${publish.story}`,
+  ['lighthouse.sb3'], '灯台に火をともすの作品ページを開く');
 
 for (const [html, directory] of [[storyHtml, story], [details, pages]] as const) {
   for (const match of html.matchAll(/(?:href|src|srcset)="([a-z0-9./-]+)"/giu)) {
