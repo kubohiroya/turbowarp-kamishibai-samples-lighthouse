@@ -8,7 +8,9 @@
 
 ## 台本と素材
 
-- [共通台本](main.k4.yml)に場面、ボタンの配色と配置、分岐先を定義します。
+- [共通台本](main.k4.yml)にアセット、ボタンの配色と配置、分岐先を定義し、場面は `scene-*.k4.yml` の場面別ファイルを相対 `include` で取り込みます。1つの台本・ブロックのスクリプトが長くなりすぎないよう、場面ごとに分けています。
+  - [分かれ道](scene-crossroads.k4.yml)：導入と選択肢（選択を記録して分岐する補助場面 `chooseStairs`・`chooseShore`・`resolveChoice` を含む）
+  - [石段](scene-stone-steps.k4.yml)、[水辺](scene-waterside.k4.yml)、[灯台](scene-ending.k4.yml)
 - 言語稿の入口 [日本語](tracks/ja.k4.yml)、[英語](tracks/en.k4.yml)、[フランス語](tracks/fr.k4.yml) から、それぞれの `lines.k4.yml` と `labels.k4.yml` を相対 `include` で取り込みます。
 - 選択肢は `choice.options` で定義します。`button.labelId` は各言語稿の `labels.crossroads` を参照し、選んだ行き先に応じて石段と水辺の場面へ進みます。
 - `art/` と [アクター定義](actors.source.json) には背景、立ち絵、目・口・腕の差分、セリフ欄の顔を収めています。

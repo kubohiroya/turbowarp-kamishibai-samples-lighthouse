@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {parse as parseYaml} from 'yaml';
 
 import {publishEditionPages, renderEditionHistory} from './edition-pages.ts';
 import {readPreviousEditions} from './previous-pages.ts';
@@ -49,8 +50,11 @@ await rm(pages, {recursive: true, force: true});
 await cp(path.join(site, 'thumbnail-history'), path.join(pages, 'media'), {recursive: true});
 await thumbnails.publish(pages);
 await buildLighthousePlayback(story);
+const {include: sceneModules} = parseYaml(
+  await readFile(path.join(lighthouseSourceRoot, 'main.k4.yml'), 'utf8'),
+) as {include: string[]};
 await Promise.all([
-  ...['README.md', 'LICENSES.md', 'main.k4.yml', 'actors.source.json', 'card-scenes.gif'].map((name) =>
+  ...['README.md', 'LICENSES.md', 'main.k4.yml', ...sceneModules, 'actors.source.json', 'card-scenes.gif'].map((name) =>
     copyFile(path.join(lighthouseSourceRoot, name), path.join(story, name)),
   ),
   ...['assets', 'art', 'tracks', 'card-scenes'].map((name) =>

@@ -258,7 +258,6 @@
     "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/label.svg": "5521bfcf20d728da93d01aa63b4ba72fd3555738b45e0c6071b6bf07d3c7fe8b",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/shore.svg": "a81f3cfdd0dd72deeb46a05706e9cf52e36c2210380bea95b34726a9f80f69ae",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/assets/stairs.svg": "9fec9e1ae26208c790f4d406a15d2901b8881c50f3253795e4b20590ed095595",
-    "packages/turbowarp-kamishibai-samples-lighthouse/story/main.k4.yml": "9f7139a81685f8be85cbd83d135d4f2b1445a6499358b65c85b957953248d412",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/en.k4.yml": "f39ace8508efc132635feed5feabea5dd2129ca008ace443f7ab659b970851ac",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/en/labels.k4.yml": "2adb565ba13be1c0a681c3503601fca80de88664ab51f616cfb1397510881a9e",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/en/lines.k4.yml": "7f96db6b5f6d7670a27b605a74d54abbf3569acad89d918d8ebc3e465a97b2ab",
@@ -268,7 +267,8 @@
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja.k4.yml": "669681f20140af37671480b684026d1324af55b31f6d99a33af8c466b658bdda",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja/labels.k4.yml": "a292a3f73d87fa02432396f768605bef05391123e7888afb2cdfd734d29bcc27",
     "packages/turbowarp-kamishibai-samples-lighthouse/story/tracks/ja/lines.k4.yml": "4607a4da06ef119aaf1888829649eab30c5db7dc3d390a896db0ca6970e0d93e",
-    "site/thumbnails/capture-app-release.json": "c2c052de83e16ac912235d6cbab9525249ce3e3eba483d377624de0c647ee315"
+    "site/thumbnails/capture-app-release.json": "c2c052de83e16ac912235d6cbab9525249ce3e3eba483d377624de0c647ee315",
+    "site/thumbnails/capture-inputs/packages/turbowarp-kamishibai-samples-lighthouse/story/main.k4.yml": "9f7139a81685f8be85cbd83d135d4f2b1445a6499358b65c85b957953248d412"
   },
   "files": {
     "card-scenes.gif": "1d593f5d1847882213cf7a343f831346c5d085f91cac87996be46bc2e4e91a9c",

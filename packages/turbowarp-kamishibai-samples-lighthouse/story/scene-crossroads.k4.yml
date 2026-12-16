@@ -1,0 +1,117 @@
+scenes:
+  crossroads:
+    - stage: Junction
+    - Mio.show:
+        skin: MioBase
+        x: -125
+        y: 8
+        scale: 91
+    - MioEyes.show:
+        skin: MioEyesOpen
+        x: -125
+        y: 61.69
+        scale: 91
+    - MioEyes.setLayer: front
+    - MioMouth.show:
+        skin: MioMouthClosed
+        x: -125
+        y: 36.21
+        scale: 91
+    - MioMouth.setLayer: front
+    - Ren.show:
+        skin: RenBase
+        x: 125
+        y: 8
+        scale: 91
+    - RenEyes.show:
+        skin: RenEyesOpen
+        x: 125
+        y: 61.69
+        scale: 91
+    - RenEyes.setLayer: front
+    - RenMouth.show:
+        skin: RenMouthClosed
+        x: 125
+        y: 36.21
+        scale: 91
+    - RenMouth.setLayer: front
+    - MioEyes.loop:
+        steps:
+          - skin: MioEyesOpen
+            seconds: 2.1
+          - skin: MioEyesClosed
+            seconds: 0.23
+    - RenEyes.loop:
+        steps:
+          - skin: RenEyesOpen
+            seconds: 2.8
+          - skin: RenEyesClosed
+            seconds: 0.23
+    - MioArm.setLayer: back
+    - MioArm.show:
+        skin: MioArmPoint
+        x: -125
+        y: 8
+        scale: 91
+    - MioMouth.loop:
+        steps:
+          - skin: MioMouthOpen
+            seconds: 0.14
+          - skin: MioMouthClosed
+            seconds: 0.14
+    - Mio.say:
+        lineId: lightOut
+        styles:
+          - MioSpeech
+        waitFor: advance
+    - MioMouth.setSkin: MioMouthClosed
+    - MioArm.hide: {}
+    - RenArm.setLayer: back
+    - RenArm.show:
+        skin: RenArmPalm
+        x: 125
+        y: 8
+        scale: 91
+    - RenMouth.loop:
+        steps:
+          - skin: RenMouthOpen
+            seconds: 0.14
+          - skin: RenMouthClosed
+            seconds: 0.14
+    - Ren.say:
+        lineId: chooseRoute
+        styles:
+          - RenSpeech
+        waitFor: advance
+    - RenMouth.setSkin: RenMouthClosed
+    - RenArm.hide: {}
+    - choice:
+        presentation:
+          layout: column
+          position: bottom
+          theme:
+            panel: "#10263ce6"
+            button: "#10263c"
+            text: "#ffffff"
+            hover: "#23496b"
+            focus: "#b1c9df"
+            cornerRadius: 12
+        options:
+          stairs:
+            scene: chooseStairs
+            button: {labelId: takeStairs}
+          shore:
+            scene: chooseShore
+            button: {labelId: followShore}
+  chooseStairs:
+    - setVariable:
+        name: route
+        value: stairs
+    - goto: resolveChoice
+  chooseShore:
+    - setVariable:
+        name: route
+        value: shore
+    - goto: resolveChoice
+  resolveChoice:
+    - branch: destination

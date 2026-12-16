@@ -105,28 +105,8 @@ function lighthouseBuildArgs(basePath, sourceRoot) {
     '--replace-existing',
   ];
 }
-async function buildLighthouseBlocks(
-  basePath,
-  directory,
-  builder,
-  services,
-  run,
-) {
-  const sourceRoot = path.join(directory, 'block-story');
-  const sourcePath = path.join(sourceRoot, 'main.k4.yml');
-  const source = await readFile(path.join(storyRoot, 'main.k4.yml'), 'utf8');
-  const story = parse(source);
-  const [labelText, lineText] = await Promise.all(
-    ['labels', 'lines'].map((name) =>
-      readFile(path.join(storyRoot, 'tracks/ja', `${name}.k4.yml`), 'utf8'),
-    ),
-  );
-  const {labels} = parse(labelText);
-  const {lines} = parse(lineText);
-  // App 4.0.54 can play localized graphs but its YAML-to-block CLI does not accept them.
-  // Materialize Japanese text in the editing copy; playback uses the shared tracks.
-  delete story.localization;
-  for (const [scene, actions] of Object.entries(story.scenes)) {
+function materializeJapanese(scenes, labels, lines) {
+  for (const [scene, actions] of Object.entries(scenes)) {
     for (const action of actions) {
       for (const [opcode, value] of Object.entries(action)) {
         if (!value || typeof value !== 'object') continue;
@@ -154,9 +134,47 @@ async function buildLighthouseBlocks(
       }
     }
   }
+}
+async function buildLighthouseBlocks(
+  basePath,
+  directory,
+  builder,
+  services,
+  run,
+) {
+  const sourceRoot = path.join(directory, 'block-story');
+  const sourcePath = path.join(sourceRoot, 'main.k4.yml');
+  const source = await readFile(path.join(storyRoot, 'main.k4.yml'), 'utf8');
+  const story = parse(source);
+  const [labelText, lineText] = await Promise.all(
+    ['labels', 'lines'].map((name) =>
+      readFile(path.join(storyRoot, 'tracks/ja', `${name}.k4.yml`), 'utf8'),
+    ),
+  );
+  const {labels} = parse(labelText);
+  const {lines} = parse(lineText);
+  // App 4.0.54 can play localized graphs but its YAML-to-block CLI does not accept them.
+  // Materialize Japanese text in the editing copy; playback uses the shared tracks.
+  // Each scene module stays a separate include, so every block script stays short.
+  delete story.localization;
+  assert(!story.scenes, 'Lighthouse scenes belong to the included scene modules.');
+  const sceneModules = await Promise.all(
+    story.include.map(async (file) => {
+      assert(/^scene-[a-z-]+\.k4\.yml$/u.test(file), `Unexpected include ${file}.`);
+      const module = parse(await readFile(path.join(storyRoot, file), 'utf8'));
+      assert.deepEqual(Object.keys(module), ['scenes'], `${file} must define scenes only.`);
+      materializeJapanese(module.scenes, labels, lines);
+      return [file, module];
+    }),
+  );
   const blockSource = stringify(story);
   await copyStoryInputs(sourceRoot);
-  await writeFile(sourcePath, blockSource);
+  await Promise.all([
+    writeFile(sourcePath, blockSource),
+    ...sceneModules.map(([file, module]) =>
+      writeFile(path.join(sourceRoot, file), stringify(module)),
+    ),
+  ]);
   const built = path.join(directory, 'blocks-base.sb3');
   const authored = path.join(directory, 'blocks-authored.sb3');
   run([
