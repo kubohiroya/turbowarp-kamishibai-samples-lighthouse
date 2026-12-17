@@ -1,9 +1,9 @@
 {
   "title": "灯台に火をともす",
   "story": "lighthouse",
-  "edition": "editions/app-4.0.88-48825f2",
-  "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.88-48825f2/stories/lighthouse/",
+  "edition": "editions/app-4.0.103-4039c59",
+  "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.103-4039c59/stories/lighthouse/",
   "samplesSourceCommit": "9b1a5a421eb7ea7acac58d29c62ec20c2b93b0bf",
-  "appVersion": "4.0.88",
-  "workSourceCommit": "48825f2e07ce22ab18750cb956d087328b09c585"
+  "appVersion": "4.0.103",
+  "workSourceCommit": "4039c59ad4309bb66112e3c002a34a21bc48474b"
 }
