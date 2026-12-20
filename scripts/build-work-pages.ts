@@ -1,3 +1,4 @@
+import {publishLoaderProjects} from './publish-loader-projects.ts';
 import assert from 'node:assert/strict';
 import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -85,3 +86,5 @@ for (const [html, directory] of [[storyHtml, story], [details, pages]] as const)
     assert((await stat(target)).isFile(), `Missing public file ${relative}`);
   }
 }
+
+await publishLoaderProjects(pages, publish.publicUrl, (await readAppRelease()).version, ['playback-manifest.json']);
