@@ -22,6 +22,8 @@ interface Builder {
 }
 interface Services {
   arrangeSb3(archive: Uint8Array): Uint8Array;
+  /** Make every document of the story open as blocks, without changing its embedded YAML. */
+  showScriptAsBlocks(archive: Uint8Array, appRoot: string): Promise<Uint8Array>;
   buildEditableBlockSource(
     input: string,
     sourceDirectory: string,

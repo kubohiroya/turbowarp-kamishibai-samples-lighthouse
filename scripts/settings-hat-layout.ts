@@ -89,7 +89,8 @@ export function estimateSize(blocks: Blocks, id: string): Size {
         rowHeight = Math.max(rowHeight, reporter.height + 16);
       } else {
         const primitive = Array.isArray(input) ? input.find(Array.isArray) : undefined;
-        row += 40 + text(primitive?.[1]);
+        // Include the label drawn beside each input: a block that shows an actor has eight of them.
+        row += 60 + text(primitive?.[1]);
       }
     }
     width = Math.max(width, row);
