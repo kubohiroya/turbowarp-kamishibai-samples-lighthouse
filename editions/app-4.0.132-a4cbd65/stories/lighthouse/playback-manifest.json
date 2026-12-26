@@ -1,0 +1,31 @@
+{
+  "runtime": {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
+    "version": "4.0.132",
+    "commit": "448a03f6ca177e6846b00ef62161d4cca65a494e",
+    "basePath": "app-base/kamishibai-4.0.132.sb3",
+    "baseSourceIdentity": "sha256:3d45334a36796fd4f0c350f60a8264a5b63677fe2693eaa840ab3f95d8a0bc5a",
+    "baseSize": 1822452,
+    "baseSha256": "126278d32cff76b6fa7d4bbf226d8a58822da582db93646898cf89d8aad2ffb4"
+  },
+  "playback": {
+    "path": "lighthouse.sb3",
+    "size": 1649672,
+    "sha256": "95aa2eecc5ed3ea0ac361209b9d47fd9bf5a3a9462297c4dc975d4872b8b3535"
+  },
+  "locales": [
+    "ja",
+    "en",
+    "fr"
+  ],
+  "blocks": {
+    "path": "lighthouse-blocks-4.0.sb3",
+    "size": 1855684,
+    "sha256": "fbf21ee4927d95348ef8b29f242d7d470fba281539099ef2b123673a3c4bb292"
+  },
+  "web": {
+    "path": "web/index.html",
+    "size": 8833128,
+    "sha256": "3722682a7bf53756a485dca2828ee2f0ef4f5b63172a0e6b5ef3e2349134a984"
+  }
+}
