@@ -282,6 +282,11 @@ export async function buildLighthouseFromBase({
     await writeFile(player, services.arrangeSb3(await readFile(player)));
     await buildLighthouseBlocks(basePath, temporary, builder, services, run);
     const web = await services.packageWeb(player, temporary, title);
+    // Open the distributed story as blocks. The Web player above keeps the plain YAML view, which
+    // starts without reading the blocks back.
+    await writeFile(player, services.arrangeSb3(
+      await services.showScriptAsBlocks(await readFile(player), builder.root),
+    ));
     const results = [lighthousePlaybackFilename, blockProjectFilename, web];
     await mkdir(path.join(outputDirectory, 'web'), {recursive: true});
     return await Promise.all(
