@@ -13,9 +13,10 @@ import {
   appBasePath,
   appRuntimeIdentity,
   readAppRelease,
+  projectRoot,
   vendoredExtensionsDirectory,
 } from './app-dependency.ts';
-import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
+import {appCheckoutDirectory, resolveAppCheckout} from '@kubohiroya/turbowarp-kamishibai-work-tools/app-checkout';
 import {buildEditableBlockSource} from './build-dsl4-block-source.ts';
 import {buildPackagedWeb} from '@kubohiroya/turbowarp-kamishibai-work-tools/build-packaged-web';
 import {arrangeSb3} from './arrange-sb3.ts';
@@ -87,9 +88,9 @@ async function readLighthouseBuildInputs() {
     createHash('sha256').update(base).digest('hex'),
     release.artifact.sha256,
   );
-  const builder = await resolveBlockAuthoringBuilder();
-  assert.equal(builder.identity.commit, release.commit);
-  return {runtime: appRuntimeIdentity(release), base, builder, services};
+  const runtime = appRuntimeIdentity(release);
+  const builder = resolveAppCheckout(appCheckoutDirectory(projectRoot), {runtime});
+  return {runtime, base, builder, services};
 }
 
 export async function buildLighthousePlayback(outputDirectory: string) {

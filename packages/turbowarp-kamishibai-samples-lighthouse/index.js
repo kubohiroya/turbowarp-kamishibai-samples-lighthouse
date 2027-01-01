@@ -199,7 +199,6 @@ async function buildLighthouseBlocks(
     authored,
     path.join(directory, 'blocks-source'),
     baseArchive,
-    builder.refreshRuntime,
     builder.root,
     'main.k4.yml',
   ));
