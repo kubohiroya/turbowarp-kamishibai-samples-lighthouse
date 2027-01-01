@@ -5,7 +5,7 @@ import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {cleanUpSb3Archive} from '@kubohiroya/sb3-toolchain';
 
 import {estimateSize, placeSettingsHats} from './settings-hat-layout.ts';
-import type {ScratchProject} from './scratch.ts';
+import type {ScratchProject} from '@kubohiroya/turbowarp-kamishibai-work-tools/scratch-project';
 
 // The same fixed timestamp as the SB3 toolchain's deterministic archives (local 1980-01-01).
 const fixedZipTimestamp = new Date(1980, 0, 1, 0, 0, 0, 0);

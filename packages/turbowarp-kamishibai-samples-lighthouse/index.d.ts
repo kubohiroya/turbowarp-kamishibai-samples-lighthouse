@@ -18,7 +18,6 @@ interface Builder {
   root: string;
   cli: string;
   authorOptions: string[];
-  refreshRuntime: (sourceDirectory: string) => Promise<void>;
 }
 interface Services {
   arrangeSb3(archive: Uint8Array): Uint8Array;
@@ -28,7 +27,6 @@ interface Services {
     input: string,
     sourceDirectory: string,
     archive: Uint8Array,
-    refreshRuntime: Builder['refreshRuntime'],
     appRoot: string,
     entryFile: string,
   ): Promise<Uint8Array>;
