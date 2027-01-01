@@ -1,0 +1,68 @@
+scenes:
+  waterside:
+    - stage: Shore
+    - Mio.show:
+        skin: MioBase
+        x: -125
+        y: 8
+        scale: 91
+    - MioEyes.show:
+        skin: MioEyesOpen
+        x: -125
+        y: 61.69
+        scale: 91
+    - MioEyes.setLayer: front
+    - MioMouth.show:
+        skin: MioMouthClosed
+        x: -125
+        y: 36.21
+        scale: 91
+    - MioMouth.setLayer: front
+    - Ren.show:
+        skin: RenBase
+        x: 125
+        y: 8
+        scale: 91
+    - RenEyes.show:
+        skin: RenEyesOpen
+        x: 125
+        y: 61.69
+        scale: 91
+    - RenEyes.setLayer: front
+    - RenMouth.show:
+        skin: RenMouthClosed
+        x: 125
+        y: 36.21
+        scale: 91
+    - RenMouth.setLayer: front
+    - MioEyes.loop:
+        steps:
+          - skin: MioEyesOpen
+            seconds: 2.1
+          - skin: MioEyesClosed
+            seconds: 0.23
+    - RenEyes.loop:
+        steps:
+          - skin: RenEyesOpen
+            seconds: 2.8
+          - skin: RenEyesClosed
+            seconds: 0.23
+    - RenArm.setLayer: back
+    - RenArm.show:
+        skin: RenArmIndex
+        x: 125
+        y: 8
+        scale: 91
+    - RenMouth.loop:
+        steps:
+          - skin: RenMouthOpen
+            seconds: 0.14
+          - skin: RenMouthClosed
+            seconds: 0.14
+    - Ren.say:
+        lineId: keeperBoat
+        styles:
+          - RenSpeech
+        waitFor: advance
+    - RenMouth.setSkin: RenMouthClosed
+    - goto: ending
