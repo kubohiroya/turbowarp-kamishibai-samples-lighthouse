@@ -4,12 +4,13 @@ import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {parse as parseYaml} from 'yaml';
 
-import {publishEditionPages, renderEditionHistory} from './edition-pages.ts';
-import {readPreviousEditions} from './previous-pages.ts';
-import {publishLatestPages} from './latest-pages.ts';
-import {retainPreviousPages} from './retain-pages.ts';
-import {readThumbnailGallery} from './thumbnail-gallery.ts';
-import {projectRoot, readAppRelease} from './app-dependency.ts';
+import {renderSiteHeader} from '@kubohiroya/turbowarp-kamishibai-site-navigation';
+import {publishEditionPages, renderEditionHistory} from '@kubohiroya/turbowarp-kamishibai-work-tools/edition-pages';
+import {readPreviousEditions} from '@kubohiroya/turbowarp-kamishibai-work-tools/previous-pages';
+import {publishLatestPages} from '@kubohiroya/turbowarp-kamishibai-work-tools/latest-pages';
+import {retainPreviousPages} from '@kubohiroya/turbowarp-kamishibai-work-tools/retain-pages';
+import {readThumbnailGallery} from '@kubohiroya/turbowarp-kamishibai-work-tools/thumbnail-gallery';
+import {projectRoot, readAppRelease, work} from './app-dependency.ts';
 
 import {cp} from 'node:fs/promises';
 import {buildLighthousePlayback, lighthouseSourceRoot} from './build-lighthouse.ts';
@@ -31,7 +32,7 @@ assert.equal(
 );
 assert(new URL(publish.publicUrl).pathname.endsWith(`/${publish.edition}/stories/${publish.story}/`));
 
-const previousEditions = await readPreviousEditions(projectRoot);
+const previousEditions = await readPreviousEditions(work);
 
 const thumbnails = await readThumbnailGallery(projectRoot);
 const pages = path.join(projectRoot, 'dist/pages');
@@ -74,10 +75,14 @@ await Promise.all([
   writeFile(path.join(pages, 'index.html'), details),
 ]);
 
-await retainPreviousPages(projectRoot, pages);
-await publishEditionPages(pages, publish, previousEditions, 'web/index.html');
+await retainPreviousPages(work, pages);
+await publishEditionPages(pages, publish, previousEditions, 'web/index.html', {
+  renderHeader: (assetBase) => renderSiteHeader({
+    assetBase, site: 'turbowarp-kamishibai-samples', pathname: '/turbowarp-kamishibai-samples/',
+  }),
+});
 await publishLatestPages(pages, `${publish.edition}/stories/${publish.story}`,
-  ['lighthouse.sb3'], '灯台に火をともすの作品ページを開く', thumbnails.href);
+  ['lighthouse.sb3'], '灯台に火をともすの作品ページを開く', {galleryPath: thumbnails.href});
 
 for (const [html, directory] of [[storyHtml, story], [details, pages]] as const) {
   for (const match of html.matchAll(/(?:href|src|srcset)="([a-z0-9./-]+)"/giu)) {

@@ -13,10 +13,11 @@ import {
   appBasePath,
   appRuntimeIdentity,
   readAppRelease,
+  vendoredExtensionsDirectory,
 } from './app-dependency.ts';
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
 import {buildEditableBlockSource} from './build-dsl4-block-source.ts';
-import {buildPackagedWeb} from './build-packaged-web.ts';
+import {buildPackagedWeb} from '@kubohiroya/turbowarp-kamishibai-work-tools/build-packaged-web';
 import {arrangeSb3} from './arrange-sb3.ts';
 import {showScriptAsBlocks} from './show-script-as-blocks.ts';
 import {
@@ -43,6 +44,7 @@ const services = {
     title: string,
   ) {
     const web = await buildPackagedWeb({
+      vendoredExtensionsDirectory,
       inputSb3Path,
       outputSampleDirectory,
       rawWebConfig: {
