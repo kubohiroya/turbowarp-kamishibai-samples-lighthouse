@@ -172,6 +172,12 @@
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-lighthouse.git",
     "ref": "legacy/pages-app-4.0.132-3e71a02",
     "commit": "c26fa7c0c32d533767d5814856bbb194dd9b680f",
-    "edition": "editions/app-4.0.132-3e71a02"
+    "edition": "editions/app-4.0.132-3e71a02",
+    "archive": {
+      "name": "pages-app-4.0.132-3e71a02.zip",
+      "size": 7685947,
+      "sha256": "c5d2a50049d6543d1811aae69e2f4745619edd3b0457dcc4ad3d352a4e4ad829",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-lighthouse/releases/download/pages-20270102-a5301c80/pages-app-4.0.132-3e71a02.zip"
+    }
   }
 ]
