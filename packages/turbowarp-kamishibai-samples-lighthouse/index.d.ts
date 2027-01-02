@@ -13,7 +13,6 @@ export interface LighthousePlaybackManifest<Runtime = unknown> {
   blocks: LighthouseArtifact;
   web: LighthouseArtifact;
 }
-type Project = Record<string, unknown>;
 interface Builder {
   root: string;
   cli: string;
@@ -21,27 +20,15 @@ interface Builder {
 }
 interface Services {
   arrangeSb3(archive: Uint8Array): Uint8Array;
-  /** Make every document of the story open as blocks, without changing its embedded YAML. */
-  showScriptAsBlocks(archive: Uint8Array, appRoot: string): Promise<Uint8Array>;
-  buildEditableBlockSource(
-    input: string,
-    sourceDirectory: string,
+  /** The rest of these, except `packageWeb`, are the App's `/work-sb3`. */
+  showScriptAsBlocks(archive: Uint8Array): Promise<Uint8Array>;
+  installStoryAssets(archive: Uint8Array, storyArchive: Uint8Array): Promise<Uint8Array>;
+  embedBlockDocuments(archive: Uint8Array, options: {entryFile: string}): Promise<Uint8Array>;
+  assertStoryBlocks(
     archive: Uint8Array,
-    appRoot: string,
-    entryFile: string,
-  ): Promise<Uint8Array>;
-  readExportedDsl4Source(
-    result: string,
-    appRoot: string,
-    project: Project,
-  ): Promise<string>;
-  canonicalDsl4ProjectStory(
-    source: string,
-    project: Project,
-    archive: Record<string, Uint8Array>,
-    appRoot: string,
-    assetRoot: string,
-  ): Promise<string>;
+    sourceText: string,
+    options: {storyDirectory: string},
+  ): Promise<void>;
   packageWeb(
     input: string,
     outputDirectory: string,

@@ -195,60 +195,20 @@ async function buildLighthouseBlocks(
   ]);
   const output = path.join(directory, blockProjectFilename);
   const baseArchive = await readFile(built);
-  const blockArchive = services.arrangeSb3(await services.buildEditableBlockSource(
-    authored,
-    path.join(directory, 'blocks-source'),
-    baseArchive,
-    builder.root,
-    'main.k4.yml',
-  ));
+  const blockArchive = services.arrangeSb3(
+    await services.embedBlockDocuments(
+      await services.installStoryAssets(
+        await readFile(authored),
+        await readFile(built),
+      ),
+      {entryFile: 'main.k4.yml'},
+    ),
+  );
   await writeFile(output, blockArchive);
-  const exportResult = execFileSync(
-    process.execPath,
-    [
-      builder.cli,
-      'export-block-dsl',
-      '--input',
-      output,
-      '--output-dir',
-      path.join(directory, 'block-export'),
-      '--name',
-      'lighthouse',
-      '--format',
-      'json',
-    ],
-    {encoding: 'utf8'},
-  );
-  const original = unzipSync(baseArchive);
-  const edited = unzipSync(blockArchive);
-  const originalProject = JSON.parse(strFromU8(original['project.json']));
-  const editedProject = JSON.parse(strFromU8(edited['project.json']));
-  const exported = await services.readExportedDsl4Source(
-    exportResult,
-    builder.root,
-    editedProject,
-  );
-  const [expected, actual] = await Promise.all([
-    services.canonicalDsl4ProjectStory(
-      blockSource,
-      originalProject,
-      original,
-      builder.root,
-      sourceRoot,
-    ),
-    services.canonicalDsl4ProjectStory(
-      exported,
-      editedProject,
-      edited,
-      builder.root,
-      sourceRoot,
-    ),
-  ]);
-  assert.equal(
-    actual,
-    expected,
-    'Lighthouse blocks must retain the Japanese source and assets.',
-  );
+  // The blocks must retain the Japanese source and assets.
+  await services.assertStoryBlocks(blockArchive, blockSource, {
+    storyDirectory: sourceRoot,
+  });
 }
 /** Build the Web player and the editable block project from the same Standard base. */
 export async function buildLighthouseFromBase({
@@ -284,7 +244,7 @@ export async function buildLighthouseFromBase({
     // Open the distributed story as blocks. The Web player above keeps the plain YAML view, which
     // starts without reading the blocks back.
     await writeFile(player, services.arrangeSb3(
-      await services.showScriptAsBlocks(await readFile(player), builder.root),
+      await services.showScriptAsBlocks(await readFile(player)),
     ));
     const results = [lighthousePlaybackFilename, blockProjectFilename, web];
     await mkdir(path.join(outputDirectory, 'web'), {recursive: true});
