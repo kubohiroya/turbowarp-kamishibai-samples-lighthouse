@@ -12,19 +12,14 @@ import {
 import {
   appBasePath,
   appRuntimeIdentity,
+  loadWorkSb3,
   readAppRelease,
   projectRoot,
   vendoredExtensionsDirectory,
 } from './app-dependency.ts';
 import {appCheckoutDirectory, resolveAppCheckout} from '@kubohiroya/turbowarp-kamishibai-work-tools/app-checkout';
-import {buildEditableBlockSource} from './build-dsl4-block-source.ts';
 import {buildPackagedWeb} from '@kubohiroya/turbowarp-kamishibai-work-tools/build-packaged-web';
-import {arrangeSb3} from './arrange-sb3.ts';
-import {showScriptAsBlocks} from './show-script-as-blocks.ts';
-import {
-  canonicalDsl4ProjectStory,
-  readExportedDsl4Source,
-} from './simplify-published-dsl4-blocks.ts';
+import {sb3Arranger} from './arrange-sb3.ts';
 
 export {
   lighthousePlaybackFilename,
@@ -33,12 +28,7 @@ export {
   type LighthousePlaybackManifest,
 } from 'turbowarp-kamishibai-samples-lighthouse';
 
-const services = {
-  arrangeSb3,
-  showScriptAsBlocks,
-  buildEditableBlockSource,
-  canonicalDsl4ProjectStory,
-  readExportedDsl4Source,
+const webServices = {
   async packageWeb(
     inputSb3Path: string,
     outputSampleDirectory: string,
@@ -90,6 +80,11 @@ async function readLighthouseBuildInputs() {
   );
   const runtime = appRuntimeIdentity(release);
   const builder = resolveAppCheckout(appCheckoutDirectory(projectRoot), {runtime});
+  const services = {
+    ...webServices,
+    ...(await loadWorkSb3(builder.root)),
+    arrangeSb3: await sb3Arranger(builder.root),
+  };
   return {runtime, base, builder, services};
 }
 
